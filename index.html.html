@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 聖誕手繪禮物競標派對 🎁</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts：手寫童趣與圓潤繁體中文字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            hand: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FBF7EE',
+            paper: '#FFFDF8',
+            xmasRed: '#C83E37',
+            xmasRedDark: '#9E2A24',
+            xmasGreen: '#2E6F40',
+            xmasGreenDark: '#1E4D2B',
+            xmasGold: '#E09F3E',
+            xmasGoldLight: '#F9E4B7',
+            ink: '#3A2E28',
+          },
+          animation: {
+            'float-slow': 'floatSlow 4.5s ease-in-out infinite',
+            'float-delayed': 'floatSlow 5.2s ease-in-out 1.4s infinite',
+            'bounce-gentle': 'bounceGentle 2.2s infinite',
+            'wiggle': 'wiggle 0.45s ease-in-out',
+            'pop-in': 'popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-1deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1.5deg)' },
+            },
+            bounceGentle: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-5px)' },
+            },
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(0deg)' },
+              '25%': { transform: 'rotate(-6deg)' },
+              '75%': { transform: 'rotate(6deg)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.82)' },
+              '100%': { opacity: '1', transform: 'scale(1)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 手繪水彩紙紋背景與全域樣式 */
+    body {
+      background-color: #FBF7EE;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(224, 159, 62, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(200, 62, 55, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(46, 111, 64, 0.11) 0%, transparent 45%),
+        radial-gradient(rgba(58, 46, 40, 0.06) 1px, transparent 0);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #3A2E28;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 手繪有機不規則邊框 */
+    .sketch-box {
+      border: 3px solid #3A2E28;
+      border-radius: 24px 28px 22px 26px / 26px 22px 28px 24px;
+      box-shadow: 5px 6px 0px #3A2E28;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .sketch-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 7px 9px 0px #3A2E28;
+    }
+
+    .sketch-box-static {
+      border: 3px solid #3A2E28;
+      border-radius: 26px 22px 28px 24px / 22px 26px 24px 28px;
+      box-shadow: 6px 7px 0px rgba(58, 46, 40, 0.9);
+    }
+
+    /* 手繪禮物泡泡造型 */
+    .gift-bubble {
+      border: 3.5px solid #3A2E28;
+      border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+      box-shadow: 6px 8px 0px #3A2E28, inset 0 8px 18px rgba(255, 255, 255, 0.85);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .gift-bubble:hover {
+      transform: scale(1.05) translateY(-6px);
+      box-shadow: 9px 13px 0px #3A2E28, inset 0 10px 22px rgba(255, 255, 255, 0.95);
+    }
+
+    /* 手繪按鈕質感 */
+    .sketch-btn {
+      border: 2.5px solid #3A2E28;
+      border-radius: 16px 20px 15px 18px / 18px 15px 20px 16px;
+      box-shadow: 3px 4px 0px #3A2E28;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+    .sketch-btn:hover {
+      transform: translate(-1px, -2px);
+      box-shadow: 4px 6px 0px #3A2E28;
+    }
+    .sketch-btn:active {
+      transform: translate(2px, 3px);
+      box-shadow: 1px 1px 0px #3A2E28;
+    }
+
+    /* 3D 翻牌效果 */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border: 3px solid #3A2E28;
+      border-radius: 22px 26px 20px 24px;
+      box-shadow: 5px 6px 0px #3A2E28;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* 卡背聖誕斜紋手繪圖案 */
+    .card-back-pattern {
+      background-color: #C83E37;
+      background-image:
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 253, 248, 0.12) 0px,
+          rgba(255, 253, 248, 0.12) 12px,
+          transparent 12px,
+          transparent 24px
+        );
+    }
+
+    /* 得標紅色印章蓋下動畫 */
+    @keyframes stampSlam {
+      0% {
+        opacity: 0;
+        transform: scale(3.2) rotate(-25deg);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(0.92) rotate(-11deg);
+      }
+      75% {
+        transform: scale(1.06) rotate(-13deg);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(-12deg);
+      }
+    }
+    .stamp-animate {
+      animation: stampSlam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* 畫面微震動（蓋章與敲法槌時觸發） */
+    @keyframes screenShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 4px); }
+      40% { transform: translate(5px, -4px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 3px); }
+    }
+    .shake-effect {
+      animation: screenShake 0.36s ease-in-out;
+    }
+
+    /* 法槌敲擊動畫 */
+    @keyframes gavelHit {
+      0% { transform: rotate(0deg); }
+      35% { transform: rotate(-42deg); }
+      70% { transform: rotate(22deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .gavel-swing {
+      transform-origin: 80% 80%;
+      animation: gavelHit 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 金額跳動放大動畫 */
+    @keyframes pricePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); color: #C83E37; }
+      100% { transform: scale(1); }
+    }
+    .price-pop {
+      animation: pricePop 0.32s ease-out;
+    }
+
+    /* 飄落雪花背景點綴 */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(224, 159, 62, 0.45);
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      animation: snowFall linear infinite;
+    }
+    @keyframes snowFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 復古印章顆粒感與雙線框 */
+    .vintage-stamp {
+      border: 5px solid #B91C1C;
+      box-shadow: inset 0 0 0 2px #B91C1C;
+      color: #B91C1C;
+      background: rgba(255, 250, 245, 0.92);
+      text-shadow: 1px 1px 0px rgba(185, 28, 28, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative selection:bg-xmasGoldLight selection:text-ink">
+
+  <!-- 飄雪裝飾容器 -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- 頂部聖誕花圈導覽列 -->
+  <header class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 pt-6 sm:pt-8 pb-3">
+    <div class="sketch-box-static bg-paper/95 backdrop-blur-sm px-6 sm:px-8 py-4 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <!-- 品牌標題區 -->
+      <div class="flex items-center gap-4 cursor-pointer" onclick="goHome()">
+        <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-xmasRed text-white border-2 border-ink flex items-center justify-center text-2xl sm:text-3xl shadow-sm transform -rotate-3">
+          🎄
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-black tracking-wide text-ink">
+            聖誕禮物競標派對
+          </h1>
+          <p class="text-xs sm:text-sm text-ink/70 font-medium mt-0.5">
+            點開禮物泡泡、揭曉神秘線索、現場喊價競標
+          </p>
+        </div>
+      </div>
+
+      <!-- 右側工具列 -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- 背景音樂開關 -->
+        <button id="btn-bgm" onclick="toggleBgm()" class="sketch-btn bg-cream hover:bg-xmasGoldLight px-4 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+          <span id="bgm-icon">🎵</span>
+          <span id="bgm-label">背景音樂</span>
+        </button>
+
+        <!-- 互動音效開關 -->
+        <button id="btn-sound" onclick="toggleSound()" class="sketch-btn bg-cream hover:bg-xmasGoldLight px-4 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-label">互動音效</span>
+        </button>
+
+        <!-- 重置競標紀錄 -->
+        <button onclick="openResetModal()" class="sketch-btn bg-cream hover:bg-red-100 text-xmasRedDark px-4 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+          <span>🔄</span>
+          <span class="hidden sm:inline">重置紀錄</span>
+        </button>
+
+        <!-- 新增禮物泡泡按鈕 -->
+        <button onclick="openGiftModal()" class="sketch-btn bg-xmasGreen hover:bg-xmasGreenDark text-white px-5 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+          <span class="text-lg leading-none">＋</span>
+          <span>新增禮物</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容切換舞台 -->
+  <main id="app-stage" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 視圖 1：禮物泡泡主舞台 ==================== -->
+    <section id="view-lobby" class="space-y-8">
+      <!-- 派對統計與狀態提示條 -->
+      <div class="flex flex-wrap items-center justify-between gap-4 px-1">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-base font-bold">
+          <span class="inline-flex items-center gap-2 bg-paper px-4 py-2 rounded-full border-2 border-ink">
+            🎁 禮物總數：<strong id="stat-total" class="text-xmasRed text-lg">0</strong>
+          </span>
+          <span class="inline-flex items-center gap-2 bg-paper px-4 py-2 rounded-full border-2 border-ink">
+            ⏳ 待競標：<strong id="stat-pending" class="text-xmasGreen text-lg">0</strong>
+          </span>
+          <span class="inline-flex items-center gap-2 bg-paper px-4 py-2 rounded-full border-2 border-ink">
+            🏆 已得標：<strong id="stat-sold" class="text-xmasGold text-lg">0</strong>
+          </span>
+        </div>
+
+        <p class="text-xs sm:text-sm font-bold text-ink/75 bg-xmasGoldLight/70 px-4 py-2 rounded-full border border-ink/30">
+          點擊任一禮物泡泡即可進入查看線索與競標
+        </p>
+      </div>
+
+      <!-- 禮物泡泡池網格 -->
+      <div id="gift-bubbles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 pt-2 pb-14">
+        <!-- 由 JS 動態渲染禮物泡泡 -->
+      </div>
+    </section>
+
+    <!-- ==================== 視圖 2：單一禮物神秘卡片與競標舞台 ==================== -->
+    <section id="view-auction" class="hidden space-y-8 pb-16">
+      <!-- 頂部返回與禮物操作列 -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <button onclick="goHome()" class="sketch-btn bg-paper hover:bg-xmasGoldLight px-5 py-3 text-base font-bold flex items-center gap-2">
+          <span>⬅️</span>
+          <span>返回禮物列表</span>
+        </button>
+
+        <div class="flex items-center gap-3">
+          <button onclick="editCurrentGift()" class="sketch-btn bg-paper hover:bg-amber-50 px-4 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>✏️</span>
+            <span>編輯禮物</span>
+          </button>
+          <button onclick="deleteCurrentGift()" class="sketch-btn bg-paper hover:bg-red-50 text-xmasRedDark px-4 py-2.5 text-sm sm:text-base font-bold flex items-center gap-2">
+            <span>🗑️</span>
+            <span>刪除禮物</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 禮物主舞台寬敞雙欄配置 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+
+        <!-- 左側欄（佔 7 欄）：禮物主視覺與神秘線索卡片 -->
+        <div class="lg:col-span-7 space-y-8">
+          <!-- 禮物主題橫幅卡片 -->
+          <div id="gift-hero-card" class="sketch-box-static bg-paper p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -top-3 -right-3 text-4xl opacity-80 select-none pointer-events-none transform rotate-12">🌿🍒</div>
+
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <!-- 大禮物圖示徽章 -->
+              <div id="detail-icon-wrap" class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-xmasGoldLight/70 border-3 border-ink flex items-center justify-center text-5xl sm:text-6xl shadow-md shrink-0 animate-bounce-gentle">
+                🎁
+              </div>
+
+              <div class="flex-1 text-center sm:text-left space-y-2.5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold border-2 border-ink bg-cream">
+                  <span id="detail-status-dot" class="w-2.5 h-2.5 rounded-full bg-xmasGreen"></span>
+                  <span id="detail-status-text">線索揭曉中</span>
+                </div>
+                <h2 id="detail-gift-name" class="text-2xl sm:text-4xl font-black text-ink tracking-tight">
+                  禮物名稱
+                </h2>
+                <p id="detail-gift-subtitle" class="text-sm sm:text-base text-ink/75 font-medium">
+                  點擊下方卡片翻開線索，猜猜裡面裝了什麼神秘好禮
+                </p>
+              </div>
+            </div>
+
+            <!-- 橫幅角落已得標狀態標記 -->
+            <div id="hero-sold-badge" class="hidden mt-5 pt-4 border-t-2 border-dashed border-ink/20 flex items-center justify-between">
+              <span class="vintage-stamp px-4 py-1 rounded-xl text-sm sm:text-base font-black transform -rotate-2">
+                競標成功
+              </span>
+              <span id="hero-winner-summary" class="text-base sm:text-lg font-black text-xmasRed">
+                成交價 $500
+              </span>
+            </div>
+          </div>
+
+          <!-- 神秘線索卡片區 -->
+          <div class="sketch-box-static bg-paper/95 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-dashed border-ink/20 pb-4">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-black flex items-center gap-2">
+                  <span>🎴</span>
+                  <span>神秘線索卡片</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-ink/70 mt-1">預設為蓋牌狀態，點擊卡片即可翻開查看內容</p>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button onclick="flipAllCards(false)" class="sketch-btn bg-cream hover:bg-amber-50 px-3.5 py-2 text-xs sm:text-sm font-bold">
+                  全部蓋牌
+                </button>
+                <button onclick="openAddCardModal()" class="sketch-btn bg-xmasGold hover:bg-amber-500 text-ink px-3.5 py-2 text-xs sm:text-sm font-bold">
+                  ＋ 新增卡片
+                </button>
+              </div>
+            </div>
+
+            <!-- 卡片網格 -->
+            <div id="mystery-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 pt-1">
+              <!-- 由 JS 動態渲染蓋牌卡片 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側欄（佔 5 欄）：進入競標按鈕 ＆ 聖誕法官直接喊價舞台 -->
+        <div class="lg:col-span-5 space-y-6">
+
+          <!-- 尚未進入競標時的「進入競標」啟動卡片 -->
+          <div id="bidding-intro-panel" class="sketch-box-static bg-gradient-to-b from-paper to-xmasGoldLight/40 p-8 sm:p-10 text-center space-y-6">
+            <div class="w-24 h-24 mx-auto rounded-full bg-xmasRed/10 border-3 border-ink flex items-center justify-center text-5xl">
+              ⚖️
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-2xl sm:text-3xl font-black text-ink">準備好開始喊價了嗎</h3>
+              <p class="text-sm sm:text-base text-ink/75 font-medium leading-relaxed">
+                線索揭曉得差不多後，點擊下方按鈕請出聖誕法官主持現場競標
+              </p>
+            </div>
+            <button onclick="startBiddingMode()" class="sketch-btn w-full bg-xmasRed hover:bg-xmasRedDark text-white py-4 px-6 text-xl sm:text-2xl font-black flex items-center justify-center gap-3 shadow-lg">
+              <span>⚖️</span>
+              <span>進入競標</span>
+            </button>
+          </div>
+
+          <!-- 已啟動競標後的「聖誕法官與直接出價控制台」 -->
+          <div id="bidding-active-panel" class="hidden sketch-box-static bg-paper p-6 sm:p-8 space-y-6 relative overflow-hidden">
+            <!-- 頂部狀態列 -->
+            <div class="flex items-center justify-between border-b-2 border-ink/15 pb-4">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-xmasRed text-white text-xs sm:text-sm font-black border-2 border-ink">
+                🔥 現場競標中
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-ink/70">
+                喊價次數：<strong id="bid-count-display" class="text-xmasRed text-base">0</strong> 次
+              </span>
+            </div>
+
+            <!-- 聖誕法官插畫角色與對話氣泡 -->
+            <div class="bg-cream border-2 border-ink rounded-2xl p-4 sm:p-5 flex items-center gap-4">
+              <!-- 手繪 SVG 聖誕法官角色 -->
+              <div id="santa-judge-avatar" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 relative select-none">
+                <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                  <circle cx="28" cy="56" r="11" fill="#F3F4F6" stroke="#3A2E28" stroke-width="3"/>
+                  <circle cx="25" cy="70" r="11" fill="#F3F4F6" stroke="#3A2E28" stroke-width="3"/>
+                  <circle cx="92" cy="56" r="11" fill="#F3F4F6" stroke="#3A2E28" stroke-width="3"/>
+                  <circle cx="95" cy="70" r="11" fill="#F3F4F6" stroke="#3A2E28" stroke-width="3"/>
+                  <path d="M26 112 C26 88, 94 88, 94 112 Z" fill="#C83E37" stroke="#3A2E28" stroke-width="3.5"/>
+                  <path d="M48 86 L60 104 L72 86 Z" fill="#FFFDF8" stroke="#3A2E28" stroke-width="3"/>
+                  <circle cx="60" cy="58" r="26" fill="#FDE2C4" stroke="#3A2E28" stroke-width="3.5"/>
+                  <ellipse cx="45" cy="62" rx="5" ry="3" fill="#F87171" opacity="0.6"/>
+                  <ellipse cx="75" cy="62" rx="5" ry="3" fill="#F87171" opacity="0.6"/>
+                  <circle id="judge-eye-l" cx="50" cy="54" r="3" fill="#3A2E28"/>
+                  <circle id="judge-eye-r" cx="70" cy="54" r="3" fill="#3A2E28"/>
+                  <circle cx="60" cy="59" r="4" fill="#C83E37" stroke="#3A2E28" stroke-width="2"/>
+                  <path d="M35 64 C34 86, 52 94, 60 92 C68 94, 86 86, 85 64 C77 71, 67 70, 60 67 C53 70, 43 71, 35 64 Z" fill="#FFFFFF" stroke="#3A2E28" stroke-width="3.5"/>
+                  <path d="M34 40 C38 14, 78 12, 92 32 L102 38 C86 38, 72 34, 34 40 Z" fill="#C83E37" stroke="#3A2E28" stroke-width="3.5"/>
+                  <rect x="31" y="34" width="58" height="11" rx="5.5" fill="#FFFFFF" stroke="#3A2E28" stroke-width="3"/>
+                  <circle cx="104" cy="39" r="6.5" fill="#FFFFFF" stroke="#3A2E28" stroke-width="3"/>
+                  <g id="judge-gavel">
+                    <rect x="96" y="64" width="7" height="34" rx="3" transform="rotate(-18 96 64)" fill="#B45309" stroke="#3A2E28" stroke-width="2.5"/>
+                    <rect x="84" y="54" width="28" height="14" rx="4" transform="rotate(-18 84 54)" fill="#D97706" stroke="#3A2E28" stroke-width="3"/>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- 法官說話對話框 -->
+              <div class="flex-1 bg-paper border-2 border-ink rounded-2xl p-3.5 relative shadow-sm">
+                <div class="text-xs font-black text-xmasRed mb-1">🎅 聖誕法官</div>
+                <p id="judge-speech" class="text-sm sm:text-base font-bold text-ink leading-snug">
+                  「歡迎來到聖誕競標場，請直接喊出您的價格！」
+                </p>
+              </div>
+            </div>
+
+            <!-- 目前最高出價金額顯示板 -->
+            <div class="bg-xmasGoldLight/65 border-3 border-ink rounded-2xl p-5 sm:p-6 text-center space-y-2.5">
+              <div class="text-xs sm:text-sm font-black text-ink/75 tracking-wider">💰 目前累計最高出價</div>
+              
+              <!-- 點擊數字可直接微調輸入 -->
+              <div id="price-display-wrapper" onclick="enableDirectPriceEdit()" title="點擊可直接微調金額" class="inline-flex items-baseline justify-center gap-1.5 py-1 px-4 rounded-2xl cursor-pointer hover:bg-paper/70 transition-colors">
+                <span class="text-2xl sm:text-3xl font-black text-xmasRed">$</span>
+                <span id="current-bid-amount" class="text-5xl sm:text-6xl font-black text-ink tracking-tight tabular-nums">
+                  0
+                </span>
+                <span class="text-lg sm:text-xl font-black text-ink/75">元</span>
+              </div>
+
+              <!-- 隱藏的直接微調輸入框 -->
+              <form id="inline-price-edit-form" onsubmit="submitInlinePriceEdit(event)" class="hidden items-center justify-center gap-2 py-1">
+                <span class="text-2xl font-black text-xmasRed">$</span>
+                <input
+                  id="inline-price-input"
+                  type="number"
+                  min="0"
+                  step="1"
+                  onblur="cancelInlinePriceEdit()"
+                  class="w-36 px-3 py-1.5 rounded-xl border-2 border-ink bg-paper text-center font-black text-3xl text-ink focus:outline-none"
+                />
+                <button type="submit" onmousedown="event.preventDefault()" class="sketch-btn bg-xmasGold px-3.5 py-2 text-sm font-black text-ink">
+                  確定
+                </button>
+              </form>
+
+              <div class="flex items-center justify-center gap-3 pt-1">
+                <button type="button" onclick="undoLastBid()" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-paper border border-ink hover:bg-amber-50">
+                  ↩️ 退回上一筆
+                </button>
+                <button type="button" onclick="resetCurrentBidAmount()" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl bg-paper border border-ink hover:bg-red-50 text-xmasRedDark">
+                  🔄 歸零重設
+                </button>
+              </div>
+            </div>
+
+            <!-- 累加喊價按鈕區 -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-black text-ink">點擊累加出價金額</span>
+                <span class="text-xs font-bold text-ink/60">可點擊上方數字微調</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                <button type="button" onclick="addBidAmount(10)" class="sketch-btn bg-paper hover:bg-xmasGoldLight py-3.5 text-base sm:text-lg font-black text-ink">
+                  +10 元
+                </button>
+                <button type="button" onclick="addBidAmount(50)" class="sketch-btn bg-paper hover:bg-xmasGoldLight py-3.5 text-base sm:text-lg font-black text-ink">
+                  +50 元
+                </button>
+                <button type="button" onclick="addBidAmount(100)" class="sketch-btn bg-xmasGoldLight/75 hover:bg-amber-300 py-3.5 text-base sm:text-lg font-black text-ink">
+                  +100 元
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <button type="button" onclick="addBidAmount(200)" class="sketch-btn bg-xmasGoldLight hover:bg-amber-300 py-3.5 text-base sm:text-lg font-black text-ink">
+                  +200 元
+                </button>
+                <button type="button" onclick="addBidAmount(500)" class="sketch-btn bg-amber-300 hover:bg-amber-400 py-3.5 text-base sm:text-lg font-black text-xmasRedDark">
+                  +500 元
+                </button>
+              </div>
+            </div>
+
+            <!-- 得標者輸入與「競標成功」大按鈕 -->
+            <div class="pt-4 border-t-2 border-dashed border-ink/20 space-y-4">
+              <div>
+                <label for="winner-name-input" class="block text-sm font-bold text-ink/80 mb-1.5">
+                  👑 得標人名稱
+                </label>
+                <input
+                  id="winner-name-input"
+                  type="text"
+                  placeholder="輸入得標人暱稱或桌號"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none font-bold text-base"
+                />
+              </div>
+
+              <button
+                id="btn-win-bid"
+                type="button"
+                onclick="completeAuction()"
+                class="sketch-btn w-full bg-xmasGreen hover:bg-xmasGreenDark text-white py-4 px-6 text-xl sm:text-2xl font-black flex items-center justify-center gap-2.5 shadow-lg"
+              >
+                <span>🏆</span>
+                <span>競標成功</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾小字 -->
+  <footer class="relative z-10 text-center py-6 text-xs sm:text-sm text-ink/60 font-medium">
+    聖誕手繪禮物競標互動網頁
+  </footer>
+
+  <!-- ==================== 全螢幕正中央得標蓋章慶祝舞台 ==================== -->
+  <div id="win-celebration-modal" class="hidden fixed inset-0 z-50 bg-ink/65 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6">
+    <div id="win-celebration-card" class="sketch-box-static bg-paper w-full max-w-lg p-7 sm:p-10 text-center space-y-6 relative overflow-visible">
+      <!-- 頂部禮炮裝飾 -->
+      <div class="text-5xl sm:text-6xl animate-bounce">🎉🎄🎉</div>
+
+      <!-- 禮物圖示與名稱 -->
+      <div class="space-y-2">
+        <div id="win-modal-icon" class="text-6xl sm:text-7xl">🎁</div>
+        <h3 id="win-modal-gift-name" class="text-2xl sm:text-3xl font-black text-ink">
+          一號神秘大禮
+        </h3>
+      </div>
+
+      <!-- 正中央巨大紅色手繪得標印章 -->
+      <div class="py-2 flex justify-center">
+        <div id="center-huge-stamp" class="vintage-stamp px-8 sm:px-12 py-4 sm:py-5 rounded-3xl transform -rotate-12 shadow-2xl">
+          <div class="text-xs sm:text-sm font-black tracking-[0.25em]">CHRISTMAS AUCTION</div>
+          <div class="text-4xl sm:text-6xl font-black tracking-wider my-1">競標成功</div>
+          <div id="center-stamp-price" class="text-lg sm:text-2xl font-black border-t-2 border-red-700 pt-1.5 mt-1.5">
+            成交金額 $500 元
+          </div>
+        </div>
+      </div>
+
+      <!-- 得標人顯示 -->
+      <p id="win-modal-winner-text" class="text-lg sm:text-xl font-black text-xmasGreenDark">
+        恭喜得標！
+      </p>
+
+      <!-- 操作按鈕 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="closeWinModalAndReturn()" class="sketch-btn w-full sm:w-auto bg-xmasGreen hover:bg-xmasGreenDark text-white px-7 py-3.5 text-lg font-black">
+          返回禮物列表
+        </button>
+        <button type="button" onclick="closeWinModalOnly()" class="sketch-btn w-full sm:w-auto bg-cream hover:bg-xmasGoldLight text-ink px-6 py-3.5 text-base font-bold">
+          留在此頁
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 1：新增／編輯禮物泡泡 ==================== -->
+  <div id="modal-gift" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="sketch-box-static bg-paper w-full max-w-xl max-h-[90vh] overflow-y-auto p-6 sm:p-8 space-y-6 animate-pop-in">
+      <div class="flex items-center justify-between border-b-2 border-ink/15 pb-3.5">
+        <h3 id="modal-gift-title" class="text-xl sm:text-2xl font-black flex items-center gap-2">
+          <span>🎁</span>
+          <span>新增禮物</span>
+        </h3>
+        <button onclick="closeGiftModal()" class="w-9 h-9 rounded-full border-2 border-ink bg-cream hover:bg-red-100 font-black text-lg">✕</button>
+      </div>
+
+      <div class="space-y-5">
+        <!-- 禮物名稱 -->
+        <div>
+          <label class="block text-sm font-black mb-1.5">禮物名稱 <span class="text-xmasRed">*</span></label>
+          <input id="input-gift-name" type="text" placeholder="輸入禮物代號或名稱" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white focus:outline-none font-bold text-base" />
+        </div>
+
+        <!-- 選擇多樣化禮物圖示 -->
+        <div>
+          <label class="block text-sm font-black mb-2">選擇禮物圖示</label>
+          <div id="icon-picker-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2.5 bg-cream p-3.5 rounded-2xl border-2 border-ink">
+            <!-- 由 JS 渲染圖示選項 -->
+          </div>
+        </div>
+
+        <!-- 預設 3 張神秘線索卡片 -->
+        <div id="initial-cards-section" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-sm font-black">設定神秘線索卡片</label>
+            <span class="text-xs text-ink/65 font-bold">預設蓋牌</span>
+          </div>
+          <div id="modal-cards-inputs" class="space-y-2.5">
+            <!-- 由 JS 動態產生 3 組輸入框 -->
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-3 border-t-2 border-ink/15">
+        <button onclick="closeGiftModal()" class="sketch-btn bg-cream hover:bg-gray-100 px-5 py-2.5 font-bold">
+          取消
+        </button>
+        <button onclick="saveGiftFromModal()" class="sketch-btn bg-xmasGreen hover:bg-xmasGreenDark text-white px-6 py-2.5 font-black">
+          儲存禮物
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 2：新增／編輯單張神秘卡片 ==================== -->
+  <div id="modal-card" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="sketch-box-static bg-paper w-full max-w-md p-6 sm:p-7 space-y-5 animate-pop-in">
+      <div class="flex items-center justify-between border-b-2 border-ink/15 pb-3">
+        <h3 id="modal-card-title" class="text-xl font-black">🎴 新增線索卡片</h3>
+        <button onclick="closeCardModal()" class="w-8 h-8 rounded-full border-2 border-ink bg-cream hover:bg-red-100 font-black">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-black mb-1.5">詞性標籤</label>
+          <div class="flex flex-wrap gap-2 mb-2.5">
+            <button type="button" onclick="setCardTag('形容詞')" class="px-3 py-1 text-xs font-bold rounded-lg border border-ink bg-xmasGoldLight hover:bg-amber-300">形容詞</button>
+            <button type="button" onclick="setCardTag('名詞')" class="px-3 py-1 text-xs font-bold rounded-lg border border-ink bg-xmasGoldLight hover:bg-amber-300">名詞</button>
+            <button type="button" onclick="setCardTag('關鍵線索')" class="px-3 py-1 text-xs font-bold rounded-lg border border-ink bg-xmasGoldLight hover:bg-amber-300">關鍵線索</button>
+            <button type="button" onclick="setCardTag('諧音梗')" class="px-3 py-1 text-xs font-bold rounded-lg border border-ink bg-xmasGoldLight hover:bg-amber-300">諧音梗</button>
+          </div>
+          <input id="input-card-tag" type="text" value="形容詞" class="w-full px-4 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white font-bold text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-black mb-1.5">卡片詞彙內容 <span class="text-xmasRed">*</span></label>
+          <input id="input-card-word" type="text" placeholder="輸入形容詞或名詞線索" class="w-full px-4 py-3 rounded-xl border-2 border-ink bg-cream focus:bg-white font-black text-lg" />
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button onclick="closeCardModal()" class="sketch-btn bg-cream px-4 py-2.5 text-sm font-bold">取消</button>
+        <button onclick="saveCardFromModal()" class="sketch-btn bg-xmasRed text-white px-5 py-2.5 text-sm font-black">儲存卡片</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗 3：確認重置競標 ==================== -->
+  <div id="modal-reset" class="hidden fixed inset-0 z-50 bg-ink/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="sketch-box-static bg-paper w-full max-w-md p-6 sm:p-8 space-y-5 animate-pop-in text-center">
+      <div class="text-4xl">🔄</div>
+      <h3 class="text-xl sm:text-2xl font-black">重置派對紀錄</h3>
+      <p class="text-sm text-ink/75 font-medium leading-relaxed">選擇只清除目前的出價與得標狀態，或恢復成預設禮物清單</p>
+      <div class="flex flex-col gap-3 pt-2">
+        <button onclick="resetBidsOnly()" class="sketch-btn bg-xmasGoldLight hover:bg-amber-300 py-3 px-4 font-black text-ink">
+          清除競標價格與得標紀錄
+        </button>
+        <button onclick="resetToDefaultData()" class="sketch-btn bg-xmasRed hover:bg-xmasRedDark text-white py-3 px-4 font-black">
+          恢復預設禮物清單
+        </button>
+        <button onclick="closeResetModal()" class="sketch-btn bg-cream py-2.5 px-4 font-bold text-sm mt-1">
+          取消
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示氣泡 Toast -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast-msg" class="bg-ink text-paper px-5 py-2.5 rounded-full border-2 border-xmasGold font-bold text-sm shadow-lg">
+      提示訊息
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. Web Audio API 聖誕派對音效與輕快八音盒背景音樂合成器
+       ========================================================================== */
+    let soundEnabled = true;
+    let bgmPlaying = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    // 輕快聖誕八音盒循環旋律（Jingle Bells 輕快版）
+    const JINGLE_BELLS_MELODY = [
+      // E5 E5 E5 - | E5 E5 E5 -
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      // E5 G5 C5 D5 | E5 - - -
+      { f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 }, { f: 587.33, d: 0.15 },
+      { f: 659.25, d: 0.9 }, { f: 0, d: 0.1 },
+      // F5 F5 F5 F5 | F5 E5 E5 E5
+      { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.15 },
+      { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
+      // E5 D5 D5 E5 | D5 - G5 -
+      { f: 659.25, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 587.33, d: 0.25 }, { f: 659.25, d: 0.25 },
+      { f: 587.33, d: 0.5 }, { f: 783.99, d: 0.5 },
+      // E5 E5 E5 - | E5 E5 E5 -
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.5 },
+      // E5 G5 C5 D5 | E5 - - -
+      { f: 659.25, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 523.25, d: 0.35 }, { f: 587.33, d: 0.15 },
+      { f: 659.25, d: 0.9 }, { f: 0, d: 0.1 },
+      // F5 F5 F5 F5 | F5 E5 E5 E5
+      { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 698.46, d: 0.35 }, { f: 698.46, d: 0.15 },
+      { f: 698.46, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 }, { f: 659.25, d: 0.25 },
+      // G5 G5 F5 D5 | C5 - - -
+      { f: 783.99, d: 0.25 }, { f: 783.99, d: 0.25 }, { f: 698.46, d: 0.25 }, { f: 587.33, d: 0.25 },
+      { f: 523.25, d: 0.95 }, { f: 0, d: 0.25 }
+    ];
+
+    function toggleBgm() {
+      if (bgmPlaying) {
+        stopBgm();
+      } else {
+        startBgm();
+      }
+    }
+
+    function startBgm() {
+      if (bgmPlaying) return;
+      bgmPlaying = true;
+      updateBgmButtonUI();
+      scheduleNextBgmNote();
+    }
+
+    function stopBgm() {
+      bgmPlaying = false;
+      clearTimeout(bgmTimer);
+      updateBgmButtonUI();
+    }
+
+    function updateBgmButtonUI() {
+      const btn = document.getElementById('btn-bgm');
+      const icon = document.getElementById('bgm-icon');
+      const label = document.getElementById('bgm-label');
+      if (bgmPlaying) {
+        btn.classList.remove('bg-cream');
+        btn.classList.add('bg-xmasGoldLight');
+        icon.textContent = '🎶';
+        label.textContent = '音樂播放中';
+      } else {
+        btn.classList.add('bg-cream');
+        btn.classList.remove('bg-xmasGoldLight');
+        icon.textContent = '🎵';
+        label.textContent = '背景音樂';
+      }
+    }
+
+    function scheduleNextBgmNote() {
+      if (!bgmPlaying) return;
+      const note = JINGLE_BELLS_MELODY[bgmStep % JINGLE_BELLS_MELODY.length];
+      bgmStep++;
+
+      if (note.f > 0) {
+        try {
+          const ctx = getAudioCtx();
+          const now = ctx.currentTime;
+          // 柔和清脆八音盒音色
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(note.f, now);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.055, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + note.d * 0.95);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + note.d);
+        } catch (e) {}
+      }
+
+      bgmTimer = setTimeout(scheduleNextBgmNote, note.d * 1000);
+    }
+
+    // 使用者第一次點擊頁面時自動啟動輕快背景音樂
+    function enableAutoBgmOnFirstClick() {
+      const handler = () => {
+        if (!bgmPlaying) {
+          startBgm();
+        }
+        document.removeEventListener('pointerdown', handler);
+      };
+      document.addEventListener('pointerdown', handler);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? '互動音效' : '音效關閉';
+      if (soundEnabled) playBellSound();
+    }
+
+    // 清脆聖誕鈴鐺聲
+    function playBellSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        [1046.5, 1318.5, 1568].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.45);
+        });
+      } catch (e) {}
+    }
+
+    // 翻牌紙張音效
+    function playFlipSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(680, now + 0.14);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.16);
+      } catch (e) {}
+    }
+
+    // 出價金幣與法槌敲擊音效
+    function playBidSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.setValueAtTime(1174.66, now + 0.07);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } catch (e) {}
+    }
+
+    // 得標蓋章＋歡呼和弦音效
+    function playStampWinSound() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        const now = ctx.currentTime;
+
+        const thudOsc = ctx.createOscillator();
+        const thudGain = ctx.createGain();
+        thudOsc.type = 'sine';
+        thudOsc.frequency.setValueAtTime(160, now);
+        thudOsc.frequency.exponentialRampToValueAtTime(42, now + 0.25);
+        thudGain.gain.setValueAtTime(0.45, now);
+        thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        thudOsc.connect(thudGain);
+        thudGain.connect(ctx.destination);
+        thudOsc.start(now);
+        thudOsc.stop(now + 0.28);
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + 0.12 + i * 0.07);
+          gain.gain.setValueAtTime(0.2, now + 0.12 + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9 + i * 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + 0.12 + i * 0.07);
+          osc.stop(now + 0.9 + i * 0.07);
+        });
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       2. 多樣化禮物圖示庫與預設資料結構
+       ========================================================================== */
+    const GIFT_ICONS = [
+      '🎁', '🧦', '🍪', '🦌', '⛄',
+      '🎄', '🍭', '☕', '🔔', '👑',
+      '📦', '🎮', '🕯️', '📷', '🍽️',
+      '🧣', '⭐', '📖', '🧸', '🥂'
+    ];
+
+    const BUBBLE_COLORS = [
+      'bg-[#FFFDF8]',
+      'bg-[#FFF5EC]',
+      'bg-[#F3FAF5]',
+      'bg-[#FEF6F5]',
+      'bg-[#FDF8E8]'
+    ];
+
+    const JUDGE_LINES = [
+      '「有人喊出新價格啦，氣氛越來越熱烈囉！」',
+      '「好眼光！這份神秘禮物絕對物超所值！」',
+      '「目前最高價誕生，還有沒有貴賓要往上喊價？」',
+      '「法槌舉起來囉，還有沒有更高的出價？」',
+      '「太精彩了，聖誕老人都在旁邊點頭稱讚！」',
+      '「這個價格很有誠意喔，大家要不要跟進？」'
+    ];
+
+    const DEFAULT_GIFTS = [
+      {
+        id: 'gift-1',
+        name: '一號神秘大禮',
+        icon: '🎁',
+        cards: [
+          { id: 'c1', tag: '形容詞', word: '軟綿綿又暖呼呼的', flipped: false },
+          { id: 'c2', tag: '形容詞', word: '冬天晚上最需要的', flipped: false },
+          { id: 'c3', tag: '名詞', word: '好朋友小夥伴', flipped: false }
+        ],
+        currentBid: 0,
+        bidHistory: [],
+        isSold: false,
+        winnerName: ''
+      },
+      {
+        id: 'gift-2',
+        name: '閃亮聖誕襪',
+        icon: '🧦',
+        cards: [
+          { id: 'c4', tag: '形容詞', word: '香噴噴且療癒的', flipped: false },
+          { id: 'c5', tag: '形容詞', word: '每天早上都會用到', flipped: false },
+          { id: 'c6', tag: '名詞', word: '能量補給站', flipped: false }
+        ],
+        currentBid: 0,
+        bidHistory: [],
+        isSold: false,
+        winnerName: ''
+      },
+      {
+        id: 'gift-3',
+        name: '北極特快車包裹',
+        icon: '🦌',
+        cards: [
+          { id: 'c7', tag: '形容詞', word: '閃閃發亮又帶點神秘', flipped: false },
+          { id: 'c8', tag: '形容詞', word: '派對聚會超加分', flipped: false },
+          { id: 'c9', tag: '名詞', word: '儀式感製造機', flipped: false }
+        ],
+        currentBid: 0,
+        bidHistory: [],
+        isSold: false,
+        winnerName: ''
+      }
+    ];
+
+    const STORAGE_KEY = 'xmas_handdrawn_auction_v2';
+    let gifts = [];
+    let currentGiftId = null;
+    let biddingStarted = false;
+    let editingGiftId = null;
+    let selectedModalIcon = '🎁';
+    let editingCardId = null;
+
+    /* ==========================================================================
+       3. 初始化與本地儲存管理
+       ========================================================================== */
+    function initApp() {
+      createSnowflakes();
+      loadGifts();
+      renderLobby();
+      enableAutoBgmOnFirstClick();
+    }
+
+    function loadGifts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          gifts = JSON.parse(saved);
+        } else {
+          gifts = JSON.parse(JSON.stringify(DEFAULT_GIFTS));
+          saveGifts();
+        }
+      } catch (e) {
+        gifts = JSON.parse(JSON.stringify(DEFAULT_GIFTS));
+      }
+    }
+
+    function saveGifts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(gifts));
+      } catch (e) {}
+    }
+
+    function createSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const symbols = ['❄', '❅', '✦', '•'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('div');
+        el.className = 'snowflake';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (12 + Math.random() * 14) + 'px';
+        el.style.animationDuration = (8 + Math.random() * 12) + 's';
+        el.style.animationDelay = (Math.random() * 8) + 's';
+        container.appendChild(el);
+      }
+    }
+
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       4. 主畫面：禮物泡泡池渲染
+       ========================================================================== */
+    function renderLobby() {
+      const grid = document.getElementById('gift-bubbles-grid');
+      grid.innerHTML = '';
+
+      const total = gifts.length;
+      const soldCount = gifts.filter(g => g.isSold).length;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-pending').textContent = total - soldCount;
+      document.getElementById('stat-sold').textContent = soldCount;
+
+      gifts.forEach((gift, index) => {
+        const bgClass = BUBBLE_COLORS[index % BUBBLE_COLORS.length];
+        const floatClass = index % 2 === 0 ? 'animate-float-slow' : 'animate-float-delayed';
+
+        const bubble = document.createElement('div');
+        bubble.className = `gift-bubble ${bgClass} ${floatClass} relative p-8 flex flex-col items-center justify-center text-center cursor-pointer min-h-[265px] select-none`;
+        bubble.onclick = () => enterGiftBubble(gift.id);
+
+        // 右上角編輯小按鈕
+        const editBtn = document.createElement('button');
+        editBtn.className = 'absolute top-4 right-4 w-9 h-9 rounded-full bg-paper border-2 border-ink hover:bg-xmasGoldLight flex items-center justify-center text-sm shadow-xs z-10';
+        editBtn.title = '編輯禮物';
+        editBtn.textContent = '✏️';
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          openGiftModal(gift.id);
+        };
+        bubble.appendChild(editBtn);
+
+        // 禮物圖示
+        const iconEl = document.createElement('div');
+        iconEl.className = 'text-6xl sm:text-7xl mb-3.5 drop-shadow-xs';
+        iconEl.textContent = gift.icon;
+        bubble.appendChild(iconEl);
+
+        // 禮物名稱
+        const nameEl = document.createElement('h3');
+        nameEl.className = 'text-xl sm:text-2xl font-black text-ink line-clamp-1 px-2';
+        nameEl.textContent = gift.name;
+        bubble.appendChild(nameEl);
+
+        // 卡片張數提示
+        const cardCountEl = document.createElement('p');
+        cardCountEl.className = 'text-xs sm:text-sm font-bold text-ink/65 mt-1.5';
+        cardCountEl.textContent = `內含 ${gift.cards.length} 張神秘線索卡`;
+        bubble.appendChild(cardCountEl);
+
+        // 狀態徽章
+        const badgeEl = document.createElement('div');
+        if (gift.isSold) {
+          badgeEl.className = 'mt-4 px-4 py-1.5 rounded-full bg-xmasRed text-white border-2 border-ink text-xs sm:text-sm font-black';
+          badgeEl.textContent = `已得標 $${gift.currentBid} 元`;
+        } else {
+          badgeEl.className = 'mt-4 px-4 py-1.5 rounded-full bg-xmasGoldLight text-ink border-2 border-ink text-xs sm:text-sm font-extrabold';
+          badgeEl.textContent = '點擊進入揭曉';
+        }
+        bubble.appendChild(badgeEl);
+
+        // 若已得標，加上迷你紅色印章裝飾
+        if (gift.isSold) {
+          const miniStamp = document.createElement('div');
+          miniStamp.className = 'vintage-stamp absolute bottom-5 right-5 px-3 py-0.5 rounded-lg text-xs font-black transform -rotate-12 pointer-events-none';
+          miniStamp.textContent = '競標成功';
+          bubble.appendChild(miniStamp);
+        }
+
+        grid.appendChild(bubble);
+      });
+
+      // 虛線手繪新增禮物快捷泡泡
+      const addCard = document.createElement('button');
+      addCard.type = 'button';
+      addCard.onclick = () => openGiftModal();
+      addCard.className = 'min-h-[265px] rounded-[46%] border-3 border-dashed border-ink/45 hover:border-ink bg-paper/60 hover:bg-paper flex flex-col items-center justify-center p-8 text-center transition-all cursor-pointer group';
+      addCard.innerHTML = `
+        <div class="w-16 h-16 rounded-full bg-xmasGreen/15 group-hover:bg-xmasGreen group-hover:text-white border-2 border-ink flex items-center justify-center text-3xl font-black transition-colors mb-3">
+          ＋
+        </div>
+        <span class="text-xl font-black text-ink">新增禮物</span>
+        <span class="text-xs sm:text-sm font-bold text-ink/60 mt-1">自訂圖示與神秘線索卡</span>
+      `;
+      grid.appendChild(addCard);
+    }
+
+    /* ==========================================================================
+       5. 進入單一禮物泡泡舞台
+       ========================================================================== */
+    function enterGiftBubble(giftId) {
+      const gift = gifts.find(g => g.id === giftId);
+      if (!gift) return;
+
+      playBellSound();
+      currentGiftId = giftId;
+      biddingStarted = gift.isSold || gift.currentBid > 0;
+
+      document.getElementById('view-lobby').classList.add('hidden');
+      document.getElementById('view-auction').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      renderAuctionStage();
+    }
+
+    function goHome() {
+      currentGiftId = null;
+      document.getElementById('view-auction').classList.add('hidden');
+      document.getElementById('view-lobby').classList.remove('hidden');
+      renderLobby();
+    }
+
+    function renderAuctionStage() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      document.getElementById('detail-icon-wrap').textContent = gift.icon;
+      document.getElementById('detail-gift-name').textContent = gift.name;
+
+      const statusDot = document.getElementById('detail-status-dot');
+      const statusText = document.getElementById('detail-status-text');
+      const heroSoldBadge = document.getElementById('hero-sold-badge');
+
+      if (gift.isSold) {
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-xmasRed';
+        statusText.textContent = '已完成競標';
+        heroSoldBadge.classList.remove('hidden');
+        const winnerStr = gift.winnerName
+          ? `得標人：${gift.winnerName} ｜ 成交價 $${gift.currentBid.toLocaleString()} 元`
+          : `成交價 $${gift.currentBid.toLocaleString()} 元`;
+        document.getElementById('hero-winner-summary').textContent = winnerStr;
+      } else {
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-xmasGreen';
+        statusText.textContent = biddingStarted ? '現場競標中' : '線索揭曉中';
+        heroSoldBadge.classList.add('hidden');
+      }
+
+      renderMysteryCards(gift);
+
+      const introPanel = document.getElementById('bidding-intro-panel');
+      const activePanel = document.getElementById('bidding-active-panel');
+
+      if (biddingStarted) {
+        introPanel.classList.add('hidden');
+        activePanel.classList.remove('hidden');
+        updateBiddingPanelUI(gift);
+      } else {
+        introPanel.classList.remove('hidden');
+        activePanel.classList.add('hidden');
+      }
+    }
+
+    function renderMysteryCards(gift) {
+      const grid = document.getElementById('mystery-cards-grid');
+      grid.innerHTML = '';
+
+      if (gift.cards.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 bg-cream rounded-2xl border-2 border-dashed border-ink/40">
+            <p class="font-bold text-ink/70">目前尚無線索卡片，點擊右上角新增卡片即可建立</p>
+          </div>
+        `;
+        return;
+      }
+
+      gift.cards.forEach((card, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = `flip-card perspective-1000 h-52 sm:h-56 cursor-pointer select-none ${card.flipped ? 'is-flipped' : ''}`;
+        wrapper.onclick = () => toggleCardFlip(card.id);
+
+        wrapper.innerHTML = `
+          <div class="flip-card-inner">
+            <!-- 蓋牌正面 -->
+            <div class="flip-card-front card-back-pattern p-5 flex flex-col items-center justify-center text-center text-paper relative">
+              <div class="w-12 h-12 rounded-full bg-paper/20 border-2 border-paper flex items-center justify-center text-xl mb-2.5">
+                🎄
+              </div>
+              <span class="text-xs font-black tracking-widest uppercase bg-ink/40 px-3 py-1 rounded-full">
+                線索卡 #${idx + 1}
+              </span>
+              <p class="text-lg font-black mt-2.5 drop-shadow-xs">點擊翻開</p>
+            </div>
+
+            <!-- 翻開背面 -->
+            <div class="flip-card-back bg-paper p-5 flex flex-col items-center justify-between text-center relative">
+              <div class="w-full flex items-center justify-between">
+                <span class="px-3 py-0.5 rounded-full text-xs font-black bg-xmasGoldLight border border-ink text-ink">
+                  ${escapeHtml(card.tag || '線索詞')}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="event.stopPropagation(); openEditCardModal('${card.id}')" class="w-7 h-7 rounded-lg bg-cream hover:bg-amber-100 border border-ink text-xs" title="編輯詞彙">✏️</button>
+                  <button type="button" onclick="event.stopPropagation(); deleteCard('${card.id}')" class="w-7 h-7 rounded-lg bg-cream hover:bg-red-100 border border-ink text-xs text-xmasRed" title="刪除卡片">✕</button>
+                </div>
+              </div>
+
+              <div class="my-auto px-1">
+                <p class="text-xl sm:text-2xl font-black text-ink leading-snug break-words">
+                  ${escapeHtml(card.word)}
+                </p>
+              </div>
+
+              <span class="text-xs font-bold text-ink/45">點擊蓋回</span>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(wrapper);
+      });
+    }
+
+    function toggleCardFlip(cardId) {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+      const card = gift.cards.find(c => c.id === cardId);
+      if (!card) return;
+
+      card.flipped = !card.flipped;
+      playFlipSound();
+      saveGifts();
+      renderMysteryCards(gift);
+    }
+
+    function flipAllCards(state) {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+      gift.cards.forEach(c => c.flipped = state);
+      playFlipSound();
+      saveGifts();
+      renderMysteryCards(gift);
+    }
+
+    /* ==========================================================================
+       6. 聖誕法官直接出價邏輯與全螢幕中央蓋章動畫
+       ========================================================================== */
+    function startBiddingMode() {
+      biddingStarted = true;
+      playBellSound();
+      renderAuctionStage();
+      triggerJudgeReaction('「競標正式開始，請各位貴賓直接喊出價格！」');
+    }
+
+    function updateBiddingPanelUI(gift) {
+      document.getElementById('current-bid-amount').textContent = gift.currentBid.toLocaleString();
+      document.getElementById('bid-count-display').textContent = gift.bidHistory.length;
+      document.getElementById('winner-name-input').value = gift.winnerName || '';
+      cancelInlinePriceEdit();
+    }
+
+    // 累加出價金額
+    function addBidAmount(delta) {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      const increment = parseInt(delta, 10);
+      if (isNaN(increment) || increment <= 0) return;
+
+      if (gift.isSold) {
+        gift.isSold = false;
+        document.getElementById('hero-sold-badge').classList.add('hidden');
+      }
+
+      gift.bidHistory.push(gift.currentBid);
+      gift.currentBid += increment;
+      saveGifts();
+
+      animatePriceUpdate(gift.currentBid);
+      document.getElementById('bid-count-display').textContent = gift.bidHistory.length;
+
+      playBidSound();
+      const randomLine = JUDGE_LINES[Math.floor(Math.random() * JUDGE_LINES.length)];
+      triggerJudgeReaction(`加價 +${increment.toLocaleString()} 元，目前來到 ${gift.currentBid.toLocaleString()} 元！${randomLine}`);
+    }
+
+    // 點擊大型金額數字開啟直接微調
+    function enableDirectPriceEdit() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      const wrapper = document.getElementById('price-display-wrapper');
+      const form = document.getElementById('inline-price-edit-form');
+      const input = document.getElementById('inline-price-input');
+
+      wrapper.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.classList.add('inline-flex');
+      input.value = gift.currentBid;
+      input.focus();
+      input.select();
+    }
+
+    function cancelInlinePriceEdit() {
+      const wrapper = document.getElementById('price-display-wrapper');
+      const form = document.getElementById('inline-price-edit-form');
+      if (!wrapper || !form) return;
+      form.classList.add('hidden');
+      form.classList.remove('inline-flex');
+      wrapper.classList.remove('hidden');
+    }
+
+    function submitInlinePriceEdit(e) {
+      e.preventDefault();
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      const input = document.getElementById('inline-price-input');
+      const parsed = parseInt(input.value, 10);
+      if (isNaN(parsed) || parsed < 0) {
+        showToast('請輸入有效的金額數字');
+        cancelInlinePriceEdit();
+        return;
+      }
+
+      if (parsed !== gift.currentBid) {
+        if (gift.isSold) {
+          gift.isSold = false;
+          document.getElementById('hero-sold-badge').classList.add('hidden');
+        }
+        gift.bidHistory.push(gift.currentBid);
+        gift.currentBid = parsed;
+        saveGifts();
+        animatePriceUpdate(gift.currentBid);
+        document.getElementById('bid-count-display').textContent = gift.bidHistory.length;
+        playBidSound();
+        triggerJudgeReaction(`金額已調整為 ${parsed.toLocaleString()} 元！`);
+      }
+      cancelInlinePriceEdit();
+    }
+
+    function animatePriceUpdate(price) {
+      const amountEl = document.getElementById('current-bid-amount');
+      amountEl.textContent = price.toLocaleString();
+      amountEl.classList.remove('price-pop');
+      void amountEl.offsetWidth;
+      amountEl.classList.add('price-pop');
+    }
+
+    function undoLastBid() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift || gift.bidHistory.length === 0) {
+        showToast('目前沒有上一筆價格可退回');
+        return;
+      }
+      const prevPrice = gift.bidHistory.pop();
+      gift.currentBid = prevPrice;
+      gift.isSold = false;
+      saveGifts();
+      renderAuctionStage();
+      triggerJudgeReaction(`「已退回上一個價格 ${prevPrice.toLocaleString()} 元！」`);
+    }
+
+    function resetCurrentBidAmount() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+      gift.currentBid = 0;
+      gift.bidHistory = [];
+      gift.isSold = false;
+      saveGifts();
+      renderAuctionStage();
+      triggerJudgeReaction('「金額已歸零，重新開放喊價！」');
+    }
+
+    function triggerJudgeReaction(speechText) {
+      document.getElementById('judge-speech').textContent = speechText;
+      const gavel = document.getElementById('judge-gavel');
+      gavel.classList.remove('gavel-swing');
+      void gavel.offsetWidth;
+      gavel.classList.add('gavel-swing');
+    }
+
+    // 按下「競標成功」：在整個螢幕正中央彈出巨大焦點舞台與紅色印章
+    function completeAuction() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      const winnerInput = document.getElementById('winner-name-input').value.trim();
+      gift.winnerName = winnerInput;
+      gift.isSold = true;
+      saveGifts();
+
+      // 更新背景頁面狀態
+      renderAuctionStage();
+
+      // 填充全螢幕正中央得標慶祝彈窗內容
+      document.getElementById('win-modal-icon').textContent = gift.icon;
+      document.getElementById('win-modal-gift-name').textContent = gift.name;
+      document.getElementById('center-stamp-price').textContent = `成交金額 $${gift.currentBid.toLocaleString()} 元`;
+      document.getElementById('win-modal-winner-text').textContent = gift.winnerName
+        ? `恭喜「${gift.winnerName}」成功標下這份聖誕禮物！`
+        : '恭喜現場貴賓成功標下這份聖誕禮物！';
+
+      const modal = document.getElementById('win-celebration-modal');
+      const card = document.getElementById('win-celebration-card');
+      const stamp = document.getElementById('center-huge-stamp');
+
+      modal.classList.remove('hidden');
+
+      // 觸發印章重重蓋下動畫與卡片震動
+      stamp.classList.remove('stamp-animate');
+      void stamp.offsetWidth;
+      stamp.classList.add('stamp-animate');
+
+      setTimeout(() => {
+        card.classList.remove('shake-effect');
+        void card.offsetWidth;
+        card.classList.add('shake-effect');
+      }, 240);
+
+      triggerJudgeReaction(`「咚！恭喜成交！最終價格 ${gift.currentBid.toLocaleString()} 元！」`);
+      playStampWinSound();
+      launchConfettiBurst();
+    }
+
+    function closeWinModalOnly() {
+      document.getElementById('win-celebration-modal').classList.add('hidden');
+    }
+
+    function closeWinModalAndReturn() {
+      document.getElementById('win-celebration-modal').classList.add('hidden');
+      goHome();
+    }
+
+    // 慶祝彩帶粒子（覆蓋全螢幕中央）
+    function launchConfettiBurst() {
+      const colors = ['#C83E37', '#2E6F40', '#E09F3E', '#F59E0B', '#FDE047'];
+      for (let i = 0; i < 52; i++) {
+        const piece = document.createElement('div');
+        piece.style.position = 'fixed';
+        piece.style.left = (30 + Math.random() * 40) + 'vw';
+        piece.style.top = '42vh';
+        piece.style.width = '12px';
+        piece.style.height = '12px';
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.border = '1.5px solid #3A2E28';
+        piece.style.borderRadius = i % 2 === 0 ? '50%' : '3px';
+        piece.style.zIndex = '70';
+        piece.style.pointerEvents = 'none';
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 120 + Math.random() * 260;
+        const dx = Math.cos(angle) * velocity;
+        const dy = Math.sin(angle) * velocity - 80;
+
+        piece.animate([
+          { transform: 'translate(0, 0) scale(1) rotate(0deg)', opacity: 1 },
+          { transform: `translate(${dx}px, ${dy + 220}px) scale(0.65) rotate(620deg)`, opacity: 0 }
+        ], {
+          duration: 1100 + Math.random() * 500,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'forwards'
+        });
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 1700);
+      }
+    }
+
+    /* ==========================================================================
+       7. 新增／編輯禮物泡泡彈窗操作
+       ========================================================================== */
+    function openGiftModal(giftId = null) {
+      editingGiftId = giftId;
+      const modal = document.getElementById('modal-gift');
+      const title = document.getElementById('modal-gift-title');
+      const nameInput = document.getElementById('input-gift-name');
+      const cardsSection = document.getElementById('initial-cards-section');
+
+      if (giftId) {
+        const gift = gifts.find(g => g.id === giftId);
+        if (!gift) return;
+        title.innerHTML = '<span>✏️</span><span>編輯禮物</span>';
+        nameInput.value = gift.name;
+        selectedModalIcon = gift.icon;
+        cardsSection.classList.add('hidden');
+      } else {
+        title.innerHTML = '<span>🎁</span><span>新增禮物</span>';
+        nameInput.value = '';
+        selectedModalIcon = GIFT_ICONS[gifts.length % GIFT_ICONS.length];
+        cardsSection.classList.remove('hidden');
+        renderInitialCardsInputs();
+      }
+
+      renderIconPicker();
+      modal.classList.remove('hidden');
+    }
+
+    function closeGiftModal() {
+      document.getElementById('modal-gift').classList.add('hidden');
+    }
+
+    function renderIconPicker() {
+      const grid = document.getElementById('icon-picker-grid');
+      grid.innerHTML = '';
+      GIFT_ICONS.forEach(icon => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = icon === selectedModalIcon;
+        btn.className = `h-11 rounded-xl text-2xl flex items-center justify-center transition-all ${
+          isSelected
+            ? 'bg-xmasGoldLight border-2 border-ink scale-110 shadow-xs'
+            : 'bg-paper hover:bg-amber-50 border border-ink/25'
+        }`;
+        btn.textContent = icon;
+        btn.onclick = () => {
+          selectedModalIcon = icon;
+          renderIconPicker();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderInitialCardsInputs() {
+      const container = document.getElementById('modal-cards-inputs');
+      const placeholders = [
+        { tag: '形容詞', placeholder: '輸入第一個形容詞線索' },
+        { tag: '形容詞', placeholder: '輸入第二個形容詞線索' },
+        { tag: '名詞', placeholder: '輸入名詞線索' }
+      ];
+      container.innerHTML = placeholders.map((item, i) => `
+        <div class="flex items-center gap-2.5">
+          <input type="text" data-card-tag="${i}" value="${item.tag}" class="w-24 sm:w-28 px-3 py-2.5 rounded-xl border-2 border-ink bg-xmasGoldLight/50 font-bold text-xs sm:text-sm text-center" />
+          <input type="text" data-card-word="${i}" placeholder="${item.placeholder}" class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-ink bg-cream focus:bg-white font-bold text-sm" />
+        </div>
+      `).join('');
+    }
+
+    function saveGiftFromModal() {
+      const name = document.getElementById('input-gift-name').value.trim();
+      if (!name) {
+        showToast('請輸入禮物名稱');
+        return;
+      }
+
+      if (editingGiftId) {
+        const gift = gifts.find(g => g.id === editingGiftId);
+        if (gift) {
+          gift.name = name;
+          gift.icon = selectedModalIcon;
+        }
+        saveGifts();
+        closeGiftModal();
+        showToast('已更新禮物資訊');
+        if (currentGiftId === editingGiftId) {
+          renderAuctionStage();
+        } else {
+          renderLobby();
+        }
+      } else {
+        const newCards = [];
+        for (let i = 0; i < 3; i++) {
+          const tagEl = document.querySelector(`[data-card-tag="${i}"]`);
+          const wordEl = document.querySelector(`[data-card-word="${i}"]`);
+          const wordVal = wordEl ? wordEl.value.trim() : '';
+          const tagVal = tagEl ? tagEl.value.trim() : '線索詞';
+          if (wordVal) {
+            newCards.push({
+              id: 'card-' + Date.now() + '-' + i,
+              tag: tagVal || '線索詞',
+              word: wordVal,
+              flipped: false
+            });
+          }
+        }
+
+        if (newCards.length === 0) {
+          newCards.push(
+            { id: 'card-' + Date.now() + '-a', tag: '形容詞', word: '神秘又驚喜的', flipped: false },
+            { id: 'card-' + Date.now() + '-b', tag: '名詞', word: '聖誕限定好禮', flipped: false }
+          );
+        }
+
+        const newGift = {
+          id: 'gift-' + Date.now(),
+          name,
+          icon: selectedModalIcon,
+          cards: newCards,
+          currentBid: 0,
+          bidHistory: [],
+          isSold: false,
+          winnerName: ''
+        };
+
+        gifts.push(newGift);
+        saveGifts();
+        closeGiftModal();
+        playBellSound();
+        showToast(`已新增「${name}」`);
+        renderLobby();
+      }
+    }
+
+    function editCurrentGift() {
+      if (currentGiftId) openGiftModal(currentGiftId);
+    }
+
+    function deleteCurrentGift() {
+      const idx = gifts.findIndex(g => g.id === currentGiftId);
+      if (idx === -1) return;
+      const removedName = gifts[idx].name;
+      gifts.splice(idx, 1);
+      saveGifts();
+      showToast(`已刪除「${removedName}」`);
+      goHome();
+    }
+
+    /* ==========================================================================
+       8. 單張神秘卡片新增／編輯／刪除
+       ========================================================================== */
+    function openAddCardModal() {
+      editingCardId = null;
+      document.getElementById('modal-card-title').textContent = '🎴 新增線索卡片';
+      document.getElementById('input-card-tag').value = '形容詞';
+      document.getElementById('input-card-word').value = '';
+      document.getElementById('modal-card').classList.remove('hidden');
+    }
+
+    function openEditCardModal(cardId) {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+      const card = gift.cards.find(c => c.id === cardId);
+      if (!card) return;
+
+      editingCardId = cardId;
+      document.getElementById('modal-card-title').textContent = '✏️ 編輯線索卡片';
+      document.getElementById('input-card-tag').value = card.tag;
+      document.getElementById('input-card-word').value = card.word;
+      document.getElementById('modal-card').classList.remove('hidden');
+    }
+
+    function closeCardModal() {
+      document.getElementById('modal-card').classList.add('hidden');
+    }
+
+    function setCardTag(tag) {
+      document.getElementById('input-card-tag').value = tag;
+    }
+
+    function saveCardFromModal() {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+
+      const tag = document.getElementById('input-card-tag').value.trim() || '線索詞';
+      const word = document.getElementById('input-card-word').value.trim();
+      if (!word) {
+        showToast('請輸入卡片詞彙內容');
+        return;
+      }
+
+      if (editingCardId) {
+        const card = gift.cards.find(c => c.id === editingCardId);
+        if (card) {
+          card.tag = tag;
+          card.word = word;
+        }
+        showToast('卡片內容已更新');
+      } else {
+        gift.cards.push({
+          id: 'card-' + Date.now(),
+          tag,
+          word,
+          flipped: false
+        });
+        showToast('已新增蓋牌線索卡');
+      }
+
+      saveGifts();
+      closeCardModal();
+      renderMysteryCards(gift);
+    }
+
+    function deleteCard(cardId) {
+      const gift = gifts.find(g => g.id === currentGiftId);
+      if (!gift) return;
+      gift.cards = gift.cards.filter(c => c.id !== cardId);
+      saveGifts();
+      renderMysteryCards(gift);
+      showToast('已移除該張卡片');
+    }
+
+    /* ==========================================================================
+       9. 重置彈窗操作
+       ========================================================================== */
+    function openResetModal() {
+      document.getElementById('modal-reset').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('modal-reset').classList.add('hidden');
+    }
+
+    function resetBidsOnly() {
+      gifts.forEach(g => {
+        g.currentBid = 0;
+        g.bidHistory = [];
+        g.isSold = false;
+        g.winnerName = '';
+        g.cards.forEach(c => c.flipped = false);
+      });
+      saveGifts();
+      closeResetModal();
+      showToast('已清除競標價格與得標紀錄');
+      if (currentGiftId) {
+        biddingStarted = false;
+        renderAuctionStage();
+      } else {
+        renderLobby();
+      }
+    }
+
+    function resetToDefaultData() {
+      gifts = JSON.parse(JSON.stringify(DEFAULT_GIFTS));
+      saveGifts();
+      closeResetModal();
+      showToast('已恢復預設禮物清單');
+      goHome();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
